@@ -1,0 +1,107 @@
+
+
+.trade_container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.trade_container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.trade_form {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.trade_form label {
+    font-weight: bold;
+    text-align: left;
+}
+
+.trade_form input,
+.trade_form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.trade_summary {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.trade_summary p {
+    margin: 10px 0;
+}
+
+.submit_btn {
+    grid-column: 1 / -1;
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submit_btn:hover {
+    background-color: #1d4ed8;
+}
+
+.error {
+    grid-column: 1 / -1;
+    color: red;
+    font-weight: bold;
+}
+
+.orders_container {
+    margin-top: 30px;
+    overflow-x: auto;
+}
+
+.orders_container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.orders_container th,
+.orders_container td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.orders_container th {
+    background-color: #e5e7eb;
+}
+
+@media (max-width: 600px) {
+    .trade_container {
+        margin: 15px 5px;
+        padding: 15px;
+    }
+
+    .trade_form {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .submit_btn,
+    .error {
+        grid-column: 1;
+    }
+}

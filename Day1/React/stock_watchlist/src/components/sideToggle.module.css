@@ -1,0 +1,22 @@
+
+.side_toggle {
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.side_toggle button {
+    padding: 8px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.selected {
+    background-color: green;
+    color: white;
+    border-color: green;
+}

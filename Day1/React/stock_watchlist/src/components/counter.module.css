@@ -1,0 +1,14 @@
+
+.counter {
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.counter button {
+    padding: 8px 15px;
+    margin: 5px;
+    cursor: pointer;
+}

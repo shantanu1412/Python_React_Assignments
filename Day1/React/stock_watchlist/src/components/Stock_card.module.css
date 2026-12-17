@@ -1,7 +1,16 @@
 
 
+/*.stock_container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
 
-
+@media (max-width: 700px) {
+    .stock_container {
+        grid-template-columns: 1fr;
+    }
+  }
 .stock_card{
    display: flex;
   flex-direction: column;
@@ -30,5 +39,125 @@
 .negative {
   color: red;
   font-weight: bold;
+}*/
+
+
+/* Container for all stock cards */
+.stock_container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 20px 0;
 }
 
+/* Individual stock card */
+.stock_card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.stock_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Stock symbol */
+.stock_card h2 {
+    margin-bottom: 10px;
+    color: #2563eb;
+}
+
+/* Stock name */
+.stock_card h3 {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* Price and change */
+.stock_card p {
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+/* Positive change */
+.positive {
+    color: green;
+    font-weight: bold;
+}
+
+/* Negative change */
+.negative {
+    color: red;
+    font-weight: bold;
+}
+
+/* Remove button */
+.stock_card button {
+    margin-top: 10px;
+    padding: 8px 18px;
+    background-color: #9d4343;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.stock_card button:hover {
+    background-color: #9b4444;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+    .stock_container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+    .stock_container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.stock_container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+.stock_card {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 250px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stock_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 700px) {
+    .stock_container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+    .stock_container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
