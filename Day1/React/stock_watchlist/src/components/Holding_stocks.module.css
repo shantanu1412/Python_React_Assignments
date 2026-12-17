@@ -1,0 +1,36 @@
+
+.holding_container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.holding_container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.holding_container th,
+.holding_container td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.holding_container th {
+    background-color: #f2f2f2;
+}
+
+.profit {
+    color: green;
+    font-weight: bold;
+}
+
+.loss {
+    color: red;
+    font-weight: bold;
+}
