@@ -1,0 +1,5 @@
+trade_id,symbol,side,quantity,price,date,reason
+4,WIPRO,BUY,abc,450,2026-11-03,Quantity must be a whole number greater than 0
+5,HDFCBANK,HOLD,10,1650,2026-11-04,Side must be BUY or SELL
+7,ITC,BUY,-5,430,2026-11-05,Quantity must be a whole number greater than 0
+9,,BUY,10,100,2026-11-06,Symbol cannot be empty

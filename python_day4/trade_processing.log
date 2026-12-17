@@ -1,0 +1,9 @@
+INFO:  trade process start
+WARNING: Trade ID 4: Quantity must be a whole number greater than 0
+WARNING: Trade ID 5: Side must be BUY or SELL
+WARNING: Trade ID 7: Quantity must be a whole number greater than 0
+WARNING: Trade ID 9: Symbol cannot be empty
+INFO: Total rows: 10
+INFO: Valid rows: 6
+INFO: Invalid rows: 4
+INFO: Trade processing completed

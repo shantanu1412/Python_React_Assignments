@@ -1,0 +1,33 @@
+{
+    "total_rows": 10,
+    "valid_rows": 6,
+    "invalid_rows": 4,
+    "total_buy_value": 50350.0,
+    "total_sell_value": 14000.0,
+    "per_symbol": {
+        "INFY": {
+            "trade_count": 2,
+            "total_buy_value": 15000.0,
+            "total_sell_value": 6200.0,
+            "average_buy_price": 1500.0
+        },
+        "TCS": {
+            "trade_count": 2,
+            "total_buy_value": 19000.0,
+            "total_sell_value": 7800.0,
+            "average_buy_price": 3800.0
+        },
+        "RELIANCE": {
+            "trade_count": 1,
+            "total_buy_value": 7350.0,
+            "total_sell_value": 0.0,
+            "average_buy_price": 2450.0
+        },
+        "WIPRO": {
+            "trade_count": 1,
+            "total_buy_value": 9000.0,
+            "total_sell_value": 0.0,
+            "average_buy_price": 450.0
+        }
+    }
+}
