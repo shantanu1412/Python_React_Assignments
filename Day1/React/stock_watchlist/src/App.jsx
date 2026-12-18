@@ -8,9 +8,15 @@ import QuantityInput from './components/quantityInput';
 import Counter from "./components/counter";
 import SideToggle from "./components/sideToggle";
 import TradeForm from "./components/TradeForm";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { stocks as initialStocks } from "./data/stocks";
 import AddStock from "./components/AddStocks";
+import { trades as initialTrades} from "./data/trades";
+//import SearchBar from "./components/SearchBar";
+import TradeTable from "./components/TradeTable";
+import Filters from "./components/Filters";
+import SummaryBar from "./components/SummaryBar";
+import Paginations from "./components/Paginations";
 
 import './App.css';
 
@@ -25,6 +31,81 @@ function App(){
   const [stocks, setStocks] = useState(initialStocks);
   const [filter, setFilter] = useState("ALL");
   const [searchTerm, setSearchTerm] = useState("");
+  const [searchText, setSearchText] = useState("");
+  const [sideFilter, setSideFilter] = useState("ALL");
+  //const [aboveLimit, setAboveLimit] = useState(false);
+  //const [sortOrder, setSortOrder] = useState("DESC");
+  const [trades, setTrades] = useState(initialTrades)
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [minValue, setMinValue] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const tradesPerPage = 5;
+
+
+
+  
+
+  
+
+ 
+ // Filter trades
+    const filteredTrades = trades.filter((trade) => {
+
+        const symbolMatch = trade.symbol
+            .toLowerCase()
+            .includes(searchText.toLowerCase());
+
+        const sideMatch =
+            sideFilter === "ALL" || trade.side === sideFilter;
+
+        const tradeValue = trade.quantity * trade.price;
+
+        const valueMatch =
+            minValue === "" || tradeValue >= Number(minValue);
+
+        const fromDateMatch =
+            fromDate === "" || trade.date >= fromDate;
+
+        const toDateMatch =
+            toDate === "" || trade.date <= toDate;
+
+        return (
+            symbolMatch &&
+            sideMatch &&
+            valueMatch &&
+            fromDateMatch &&
+            toDateMatch
+        );
+    });
+
+// Summary calculations
+    const totalBuy = filteredTrades
+        .filter((trade) => trade.side === "BUY")
+        .reduce((total, trade) => total + trade.quantity * trade.price, 0);
+
+    const totalSell = filteredTrades
+        .filter((trade) => trade.side === "SELL")
+        .reduce((total, trade) => total + trade.quantity * trade.price, 0);
+
+    const netValue = totalBuy - totalSell;
+
+    // Pagination calculations
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filteredTrades.length / tradesPerPage)
+    );
+
+    const startIndex = (currentPage - 1) * tradesPerPage;
+
+    const currentTrades = filteredTrades.slice(
+        startIndex,
+        startIndex + tradesPerPage
+    );
+    //const totalValue = filteredTrades.reduce((total, trade) => {
+      //  return total + (trade.quantity * trade.price);
+        //}, 0);
 
   function handleAddStock(newStock) {
     if (!newStock.symbol) {
@@ -51,6 +132,7 @@ function handleRemoveStock(id) {
 
     setStocks(updatedStocks);
 }
+
 const filteredByType = stocks.filter((stock) => {
     if (filter === "GAINERS") {
         return stock.change > 0;
@@ -69,6 +151,62 @@ const filteredStocks = filteredByType.filter((stock) => {
         stock.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 });
+
+function handleDeleteTrade(id) {
+    const confirmDelete = window.confirm(
+        "Are you sure you want to delete this trade?"
+    );
+
+    if (!confirmDelete) return;
+
+    const updatedTrades = trades.filter(
+        (trade) => trade.id !== id
+    );
+
+    setTrades(updatedTrades);
+
+    const updatedTotalPages = Math.max(
+        1,
+        Math.ceil(
+            updatedTrades.filter((trade) => {
+                const symbolMatch = trade.symbol
+                    .toLowerCase()
+                    .includes(searchText.toLowerCase());
+
+                const sideMatch =
+                    sideFilter === "ALL" || trade.side === sideFilter;
+
+                const valueMatch =
+                    minValue === "" ||
+                    trade.quantity * trade.price >= Number(minValue);
+
+                const fromMatch =
+                    fromDate === "" || trade.date >= fromDate;
+
+                const toMatch =
+                    toDate === "" || trade.date <= toDate;
+
+                return symbolMatch && sideMatch && valueMatch && fromMatch && toMatch;
+            }).length / tradesPerPage
+        )
+    );
+
+    if (currentPage > updatedTotalPages) {
+        setCurrentPage(updatedTotalPages);
+    }
+}
+
+    // Reset page when filters change
+    /*useEffect(() => {
+        setCurrentPage(1);
+    }, [searchText, sideFilter, minValue, fromDate, toDate]);
+
+    // Correct page if deleting trades reduces the page count
+    useEffect(() => {
+        if (currentPage > totalPages) {
+            setCurrentPage(totalPages);
+        }
+    }, [currentPage, totalPages]);*/
 
 
 
@@ -107,6 +245,7 @@ const filteredStocks = filteredByType.filter((stock) => {
         
       
 
+      <AddStock onAddStock={handleAddStock} />
       
       <section className="Summary_cardSection">
         <Summary_card stocks={stocks} />  
@@ -122,7 +261,52 @@ const filteredStocks = filteredByType.filter((stock) => {
 
        <QuantityInput />
        <TradeForm/>
-       <AddStock onAddStock={handleAddStock} />
+       
+    <section className="trade_section">
+
+            <h1>Trade Blotter</h1>
+
+            <Filters
+                searchText={searchText}
+                setSearchText={setSearchText}
+                sideFilter={sideFilter}
+                setSideFilter={setSideFilter}
+                minValue={minValue}
+                setMinValue={setMinValue}
+                fromDate={fromDate}
+                setFromDate={setFromDate}
+                toDate={toDate}
+                setToDate={setToDate}
+                setCurrentPage={setCurrentPage}
+                onClear={() => {
+                    setSearchText("");
+                    setSideFilter("ALL");
+                    setMinValue("");
+                    setFromDate("");
+                    setToDate("");
+                }}
+            />
+
+            <SummaryBar
+                count={filteredTrades.length}
+                totalBuy={totalBuy}
+                totalSell={totalSell}
+                netValue={netValue}
+            />
+
+            <TradeTable
+                trades={currentTrades}
+                searchText={searchText}
+                onDeleteTrade={handleDeleteTrade}
+            />
+
+           <Paginations
+           currentPage={currentPage}
+           totalPages={totalPages}
+           onPageChange={setCurrentPage}
+           />
+
+     </section>
        <section> <Footer />  </section>
       
       </div>

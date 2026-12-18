@@ -1,0 +1,39 @@
+
+.trade_table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+.trade_table th {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px;
+}
+
+.trade_table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.trade_table tr:hover {
+    background-color: #f3f4f6;
+}
+
+.buy {
+    color: green;
+    font-weight: bold;
+}
+
+.sell {
+    color: red;
+    font-weight: bold;
+}
+
+.no_trades {
+    text-align: center;
+    color: #dc2626;
+    margin: 20px;
+}
