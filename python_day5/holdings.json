@@ -1,0 +1,22 @@
+[
+    {
+        "symbol": "INFY",
+        "net_quantity": "6",
+        "average_buy_price": "1500.000000"
+    },
+    {
+        "symbol": "RELIANCE",
+        "net_quantity": "3",
+        "average_buy_price": "2450.000000"
+    },
+    {
+        "symbol": "TCS",
+        "net_quantity": "3",
+        "average_buy_price": "3800.000000"
+    },
+    {
+        "symbol": "WIPRO",
+        "net_quantity": "20",
+        "average_buy_price": "450.000000"
+    }
+]
