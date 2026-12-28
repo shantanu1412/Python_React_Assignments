@@ -1,0 +1,83 @@
+
+/* Trade Filters Container */
+.trade_filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+}
+
+/* Input Fields */
+.trade_filters input,
+.trade_filters select {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background-color: white;
+    color: #374151;
+}
+
+/* Input Focus */
+.trade_filters input:focus,
+.trade_filters select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* Search Input */
+.trade_filters input[type="text"] {
+    min-width: 160px;
+}
+
+/* Minimum Value */
+.trade_filters input[type="number"] {
+    width: 140px;
+}
+
+/* Date Inputs */
+.trade_filters input[type="date"] {
+    width: 150px;
+}
+
+/* Labels */
+.trade_filters label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+/* Clear Button */
+.trade_filters button {
+    padding: 10px 16px;
+    background-color: #374151;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.trade_filters button:hover {
+    background-color: #1f2937;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .trade_filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .trade_filters input,
+    .trade_filters select,
+    .trade_filters button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

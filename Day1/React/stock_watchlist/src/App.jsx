@@ -1,4 +1,4 @@
-import Headder from './components/Headder';
+{/*import Headder from './components/Headder';
 import Stock_card from './components/Stock_card';
 import Footer from './components/Footer';
 import Summary_card from './components/Summary_card'
@@ -13,10 +13,31 @@ import { stocks as initialStocks } from "./data/stocks";
 import AddStock from "./components/AddStocks";
 import { trades as initialTrades} from "./data/trades";
 //import SearchBar from "./components/SearchBar";
-import TradeTable from "./components/TradeTable";
-import Filters from "./components/Filters";
-import SummaryBar from "./components/SummaryBar";
-import Paginations from "./components/Paginations";
+//import TradeTable from "./components/TradeTable";
+//import Filters from "./components/Filters";
+//import SummaryBar from "./components/SummaryBar";
+//import Paginations from "./components/Paginations";
+//import TradesPage from "./pages/TradesPage";
+//import { trades as initialTrades } from "../data/trades";
+//import './App.css';*/}
+
+import Headder from './components/Headder';
+import Stock_card from './components/Stock_card';
+import Footer from './components/Footer';
+import Summary_card from './components/Summary_card';
+import Holding_stocks from './components/Holdings_table';
+import QuantityInput from './components/quantityInput';
+import Counter from "./components/counter";
+import SideToggle from "./components/sideToggle";
+import { trades as initialTrades } from "./data/trades";
+import { useState } from "react";
+import { stocks as initialStocks } from "./data/stocks";
+import AddStock from "./components/AddStocks";
+import TradesPage from "./pages/TradesPage";
+import DashboardPage from "./pages/DashboardPage";
+import Layout from "./components/Layout";
+import TradeForm from "./components/TradeForm";
+
 
 import './App.css';
 
@@ -31,17 +52,20 @@ function App(){
   const [stocks, setStocks] = useState(initialStocks);
   const [filter, setFilter] = useState("ALL");
   const [searchTerm, setSearchTerm] = useState("");
-  const [searchText, setSearchText] = useState("");
-  const [sideFilter, setSideFilter] = useState("ALL");
+  //const [searchText, setSearchText] = useState("");
+  //const [sideFilter, setSideFilter] = useState("ALL");
   //const [aboveLimit, setAboveLimit] = useState(false);
   //const [sortOrder, setSortOrder] = useState("DESC");
-  const [trades, setTrades] = useState(initialTrades)
-  const [fromDate, setFromDate] = useState("");
-  const [toDate, setToDate] = useState("");
-  const [minValue, setMinValue] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
+  //const [trades, setTrades] = useState(initialTrades)
+  //const [fromDate, setFromDate] = useState("");
+  //const [toDate, setToDate] = useState("");
+  //const [minValue, setMinValue] = useState("");
+  //const [currentPage, setCurrentPage] = useState(1);
 
-  const tradesPerPage = 5;
+  //const tradesPerPage = 5;
+
+  const [trades, setTrades] = useState(initialTrades);
+  const [currentPage , setCurrenPage] = useState("Dashboard");
 
 
 
@@ -51,7 +75,7 @@ function App(){
 
  
  // Filter trades
-    const filteredTrades = trades.filter((trade) => {
+    {/*const filteredTrades = trades.filter((trade) => {
 
         const symbolMatch = trade.symbol
             .toLowerCase()
@@ -105,7 +129,7 @@ function App(){
     );
     //const totalValue = filteredTrades.reduce((total, trade) => {
       //  return total + (trade.quantity * trade.price);
-        //}, 0);
+        //}, 0);*/}
 
   function handleAddStock(newStock) {
     if (!newStock.symbol) {
@@ -152,7 +176,7 @@ const filteredStocks = filteredByType.filter((stock) => {
     );
 });
 
-function handleDeleteTrade(id) {
+{/*function handleDeleteTrade(id) {
     const confirmDelete = window.confirm(
         "Are you sure you want to delete this trade?"
     );
@@ -194,7 +218,7 @@ function handleDeleteTrade(id) {
     if (currentPage > updatedTotalPages) {
         setCurrentPage(updatedTotalPages);
     }
-}
+}*/}
 
     // Reset page when filters change
     /*useEffect(() => {
@@ -260,9 +284,9 @@ function handleDeleteTrade(id) {
        <SideToggle />
 
        <QuantityInput />
-       <TradeForm/>
        
-    <section className="trade_section">
+       
+    {/*<section className="trade_section">
 
             <h1>Trade Blotter</h1>
 
@@ -306,6 +330,42 @@ function handleDeleteTrade(id) {
            onPageChange={setCurrentPage}
            />
 
+     </section>*/}
+     <section>
+       {/* <TradesPage  
+        trades={trades}
+        setTrades={setTrades}/>
+        <DashboardPage trades={trades} />*/}
+
+        <Layout
+                currentPage={currentPage}
+                setCurrentPage={setCurrenPage}>
+            
+                {currentPage === "Dashboard" && (
+                    <DashboardPage trades={trades} />
+                )}
+
+                {currentPage === "Trades" && (
+                    <TradesPage trades={trades} setTrades={setTrades} />
+                )}
+
+                {currentPage === "Add Trade" && (
+                    <TradeForm
+                        onAddTrade={(tradeData) => {
+                            const newId = trades.length > 0
+                                ? Math.max(...trades.map((trade) => trade.id)) + 1
+                                : 1;
+
+                            setTrades((previousTrades) => [
+                                ...previousTrades,
+                                { ...tradeData, id: newId }
+                            ]);
+
+                            setCurrenPage("Trades");
+                        }}
+                    />
+                )}
+            </Layout>
      </section>
        <section> <Footer />  </section>
       

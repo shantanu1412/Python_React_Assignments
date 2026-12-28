@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { stocks } from "../data/stocks";
 import style from "./TradeForm.module.css"
 
-function TradeForm(){
+function TradeForm({ onAddTrade, editingTrade, onCancelEdit }){
 
     const [symbol, setSymbol] = useState(stocks[0]?.symbol || "");
     const [side, setSide] = useState("BUY");
@@ -10,7 +10,10 @@ function TradeForm(){
     const [price, setPrice] = useState(
         stocks[0]?.price?.toString() || "");
 
-    const [orders, setOrders] = useState([]);
+    const [date, setDate] = useState(
+        new Date().toISOString().slice(0, 10)
+    );
+
     const [error, setError] = useState("");
     
         // Find selected stock
@@ -23,6 +26,18 @@ function TradeForm(){
     const brokerage = Math.max(tradeValue * 0.001, 20);
 
     const totalAmount = tradeValue + brokerage;
+
+
+//fill form when editing trade
+    useEffect(() => {
+        if (editingTrade) {
+            setSymbol(editingTrade.symbol);
+            setSide(editingTrade.side);
+            setQuantity(editingTrade.quantity.toString());
+            setPrice(editingTrade.price.toString());
+            setDate(editingTrade.date);
+        }
+    }, [editingTrade]);
 
       // Change selected stock
     function handleSymbolChange(event) {
@@ -47,28 +62,36 @@ function TradeForm(){
 
         setError("");
 
-        const newOrder = {
-            id: Date.now(),
+        const trade_data = {
+            
             symbol,
             side,
             quantity: Number(quantity),
             price: Number(price),
-            tradeValue,
-            brokerage,
-            totalAmount
+            date,
+            
         };
 
-        setOrders([...orders, newOrder]);
+        onAddTrade(trade_data)
+
+        //setOrders([...orders, newOrder]);
 
         // Clear quantity after submission
         setQuantity("");
     }
 
+    function handleCancel(){
+
+        setError("");
+        onCancelEdit();
+
+    }
+
 
     return(
          <div className={style.trade_container}>
-            <h2>Trade Entry Form</h2>
-            <p>Selected Stock: {selectedStock.name}</p>
+            <h2>{editingTrade ? "Edit Trade" : "Trade Entry Form"}</h2>
+             <p>Selected Stock: {selectedStock?.name || symbol}</p>
 
             <form className={style.trade_form} onSubmit={handleSubmit}>
                 
@@ -112,6 +135,13 @@ function TradeForm(){
                     onChange={(event) => setPrice(event.target.value)}
                 />
 
+                <label>Date</label>
+                <input
+                  type= "date"
+                  value ={date}
+                  onChange = {(event)=> setDate(event.target.value)}
+                ></input>
+
                 
 
                 
@@ -121,20 +151,29 @@ function TradeForm(){
                     <p className={style.error} >{error}</p>
                 )}
 
-                <button className={style.submit_btn} type="submit">Submit Trade</button>
+                <button className={style.submit_btn} type="submit">
+                    {editingTrade ? "Update Trade" : "Submit Trade"}</button>
+
+                {editingTrade && (
+                    <button
+                        type="button"
+                        onClick={handleCancel}
+                    >
+                        Cancel
+                    </button>
+                )}
                 
 
             </form>
             <h3>Trade Summary</h3>
-                <div className={style.trade_summary}>
 
+            <div className={style.trade_summary}>
                 <p>Trade Value: ₹{tradeValue.toFixed(2)}</p>
                 <p>Brokerage: ₹{brokerage.toFixed(2)}</p>
                 <p>Total Amount: ₹{totalAmount.toFixed(2)}</p>
-
             </div>
 
-            <hr />
+            {/*<hr />
 
             <h2>Orders List</h2>
             <div className={style.orders_container}>
@@ -168,7 +207,7 @@ function TradeForm(){
                     ))}
                 </tbody>
             </table>
-            </div>
+            </div>*/}
 
         </div>
     );

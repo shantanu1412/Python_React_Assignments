@@ -1,7 +1,11 @@
 import style from "./TradeTable.module.css";
+import Badge from "./Badge";
+import Button from "./Button";
 
-function TradeTable({ trades, searchText, onDeleteTrade }) {
-
+function TradeTable({ trades,searchText,onDeleteTrade,onEditTrade})
+ {
+  
+  
     if (trades.length === 0) {
         return <p>No trades found</p>;
     }
@@ -52,19 +56,23 @@ function TradeTable({ trades, searchText, onDeleteTrade }) {
                         <td className={
                             trade.side === "BUY" ? style.buy : style.sell
                         }>
-                            {trade.side}
+                            <Badge side={trade.side} />
                         </td>
 
                         <td>{trade.quantity}</td>
-                        <td>₹{trade.price}</td>
-                        <td>₹{trade.quantity * trade.price}</td>
+                        <td>₹{(trade.price).toFixed(2)}</td>
+                        <td>₹{(trade.quantity * trade.price).toFixed(2)}</td>
 
-                        <td>
-                            <button
+                       <td>
+                            <Button
+                                label="Edit"
+                                onClick={() => onEditTrade(trade)}
+                            />
+
+                            <Button
+                                label="Delete"
                                 onClick={() => onDeleteTrade(trade.id)}
-                            >
-                                Delete
-                            </button>
+                            />
                         </td>
                     </tr>
                 ))}

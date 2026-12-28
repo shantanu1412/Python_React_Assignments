@@ -1,0 +1,19 @@
+.trade_section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #f9fafb;
+    border-radius: 10px;
+}
+
+.trade_section h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cars{
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    display: flex;
+}

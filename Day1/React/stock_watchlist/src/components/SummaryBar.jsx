@@ -1,4 +1,25 @@
-function SummaryBar({ count, totalBuy, totalSell, netValue }) {
+function SummaryBar({ trades  }) {
+
+
+
+    const count = trades.length;
+
+    const totalBuy = trades
+        .filter((trade) => trade.side === "BUY")
+        .reduce(
+            (total, trade) => total + trade.quantity * trade.price,
+            0
+        );
+
+    const totalSell = trades
+        .filter((trade) => trade.side === "SELL")
+        .reduce(
+            (total, trade) => total + trade.quantity * trade.price,
+            0
+        );
+
+    const netValue = totalBuy - totalSell;
+
     return (
         <div className="summary_bar">
 

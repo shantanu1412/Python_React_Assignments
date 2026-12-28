@@ -1,3 +1,5 @@
+import style from "./Filters.module.css";
+
 
 function Filters({
     searchText,
@@ -40,7 +42,7 @@ function Filters({
     }
 
     return (
-        <div className="trade_filters">
+        <div className={style.trade_filters}>
 
             {/* Search by Symbol */}
             <input
