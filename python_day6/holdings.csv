@@ -1,0 +1,5 @@
+symbol,buy_qty,buy_value,net_qty,avg_buy_price,cost_value,current_price,market_value,unrealised_pnl,pnl_pct
+TCS,5,19000,3,3800.0,11400.0,3890.0,11670.0,270.0,2.37
+INFY,10,15000,6,1500.0,9000.0,1520.5,9123.0,123.0,1.37
+WIPRO,20,9000,20,450.0,9000.0,455.25,9105.0,105.0,1.17
+RELIANCE,3,7350,3,2450.0,7350.0,2450.0,7350.0,0.0,0.0

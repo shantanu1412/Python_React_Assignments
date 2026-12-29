@@ -1,0 +1,26 @@
+[
+    {
+        "symbol":"INFY",
+        "current_price":1520.5
+    },
+    {
+        "symbol":"TCS",
+        "current_price":3890.0
+    },
+    {
+        "symbol":"WIPRO",
+        "current_price":455.25
+    },
+    {
+        "symbol":"RELIANCE",
+        "current_price":2450.0
+    },
+    {
+        "symbol":"HDFCBANK",
+        "current_price":1650.0
+    },
+    {
+        "symbol":"ITC",
+        "current_price":430.0
+    }
+]

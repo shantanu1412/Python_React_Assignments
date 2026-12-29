@@ -1,0 +1,28 @@
+FULL TRADING ANALYSIS REPORT
+========================================
+Total trade rows: 10
+Valid trade rows: 6
+Invalid rows removed: 4
+
+REALISED P&L
+----------------------------------------
+INFY: Rs. 200.00
+TCS: Rs. 200.00
+Total realised P&L: Rs. 400.00
+
+UNREALISED P&L
+----------------------------------------
+Total unrealised P&L: Rs. 498.00
+TOTAL P&L: Rs. 898.00
+
+RETURNS ANALYSIS
+----------------------------------------
+2026-11-03: 2.00%
+2026-11-04: -0.98%
+2026-11-05: 1.98%
+2026-11-06: 0.97%
+Average daily return: 0.99%
+Volatility: 1.40%
+Total return: 4.00%
+Best day: 2026-11-03 (2.00%)
+Worst day: 2026-11-04 (-0.98%)
