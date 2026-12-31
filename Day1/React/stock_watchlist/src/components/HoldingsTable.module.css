@@ -1,0 +1,46 @@
+
+.tableContainer {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table th,
+.table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.table thead {
+    background-color: #1e293b;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.table tfoot {
+    background-color: #e2e8f0;
+    font-weight: bold;
+}
+
+.profit {
+    color: green;
+    font-weight: 600;
+}
+
+.loss {
+    color: red;
+    font-weight: 600;
+}

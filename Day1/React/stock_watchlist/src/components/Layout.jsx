@@ -9,10 +9,12 @@ function Layout({ currentPage, setCurrentPage, children }) {
             />
 
             <main className="main_content">
-                {children}
+                {children}  
             </main>
         </div>
     );
 }
+ //main provides the main content area.
+ //children displays whichever page App.jsx sends to Layout.
 
 export default Layout;

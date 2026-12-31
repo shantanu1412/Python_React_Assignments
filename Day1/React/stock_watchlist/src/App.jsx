@@ -29,15 +29,18 @@ import Holding_stocks from './components/Holdings_table';
 import QuantityInput from './components/quantityInput';
 import Counter from "./components/counter";
 import SideToggle from "./components/sideToggle";
-import { trades as initialTrades } from "./data/trades";
-import { useState } from "react";
+//import { trades as initialTrades } from "./data/trades";
+import { useState, useEffect } from "react";
 import { stocks as initialStocks } from "./data/stocks";
 import AddStock from "./components/AddStocks";
 import TradesPage from "./pages/TradesPage";
 import DashboardPage from "./pages/DashboardPage";
 import Layout from "./components/Layout";
 import TradeForm from "./components/TradeForm";
-
+import useFetch from "./hooks/useFetch";
+import HoldingsTable from "./components/HoldingsTable";
+import useAutoRefresh from "./hooks/useAutoRefresh";
+import LivePricesTable from "./components/LivePricesTable";
 
 import './App.css';
 
@@ -64,8 +67,80 @@ function App(){
 
   //const tradesPerPage = 5;
 
-  const [trades, setTrades] = useState(initialTrades);
+  {/*const [trades, setTrades] = useState([]);
+  
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);*/}
   const [currentPage , setCurrenPage] = useState("Dashboard");
+  const {
+    data: trades,
+    setData : setTrades,
+    loading: tradesLoading,
+    error: tradesError,
+    refetch: refetchTrades
+} = useFetch("/trades.json");
+
+const {
+    data: holdings,
+    loading: holdingsLoading,
+    error: holdingsError,
+    refetch: refetchHoldings
+} = useFetch("/holdings.json");
+
+const {
+    data: prices,
+    loading: pricesLoading,
+    error: pricesError,
+    isPaused,
+    lastUpdated,
+    togglePause
+} = useAutoRefresh("/prices.json",5000,
+    currentPage === "Dashboard");
+
+  {/*useEffect(() => {
+    if (currentPage !== "Trades") return;
+
+    async function loadTrades() {
+        try {
+            setLoading(true);
+            setError(null);
+
+            // Temporary delay for testing
+            await new Promise((r) => setTimeout(r, 1000));
+
+            const res = await fetch("/trades.json");
+
+            if (!res.ok) {
+                throw new Error(`Server returned ${res.status}`);
+            }
+
+            const contentType = res.headers.get("content-type");
+
+            if (!contentType || !contentType.includes("application/json")) {
+                throw new Error("Invalid response: Expected JSON");
+            }
+
+            const data = await res.json();
+            setTrades(data);
+
+        } catch (err) {
+            setError(err.message);
+
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    loadTrades();
+}, [currentPage]);*/}
+
+useEffect(() => {
+    if (!tradesLoading && !tradesError) {
+        document.title = `Trades (${trades?.length || 0})`;
+    }
+}, [trades, tradesLoading, tradesError]);
+
+
 
 
 
@@ -341,12 +416,87 @@ const filteredStocks = filteredByType.filter((stock) => {
                 currentPage={currentPage}
                 setCurrentPage={setCurrenPage}>
             
-                {currentPage === "Dashboard" && (
-                    <DashboardPage trades={trades} />
-                )}
+        {currentPage === "Dashboard" && (
+          <>
+        <DashboardPage trades={trades || []} />
+               <section>
+                    <h2>Live Stock Prices</h2>
+
+                    <button onClick={togglePause}>
+                        {isPaused ? "Resume" : "Pause"}
+                    </button>
+
+                    <p>
+                        Status: {isPaused ? "Paused" : "Running"}
+                    </p>
+
+                    <p>
+                        Last updated:{" "}
+                        {lastUpdated
+                            ? lastUpdated.toLocaleTimeString("en-GB")
+                            : "Not updated yet"}
+                    </p>
+
+                    {pricesLoading ? (
+                        <p>Loading prices...</p>
+                    ) : pricesError ? (
+                        <p style={{ color: "red" }}>
+                            Unable to load prices: {pricesError}
+                        </p>
+                    ) : (
+                        <LivePricesTable
+                            holdings={holdings || []}
+                            prices={prices || []}
+                        />
+                    )}
+                </section>
+
+                <section>
+                    <h2>Python Holdings</h2>
+
+                    <button onClick={refetchHoldings}>
+                        Refresh Holdings
+                    </button>
+
+                    {holdingsLoading ? (
+                        <p>Loading...</p>
+                    ) : holdingsError ? (
+                        <div>
+                            <p style={{ color: "red" }}>
+                                Unable to load holdings: {holdingsError}
+                            </p>
+
+                            <button onClick={refetchHoldings}>
+                                Retry
+                            </button>
+                        </div>
+                    ) : (
+                        <HoldingsTable holdings={holdings || []} />
+                    )}
+                </section>
+
+            </>
+        )}
 
                 {currentPage === "Trades" && (
-                    <TradesPage trades={trades} setTrades={setTrades} />
+                    tradesLoading ? (
+                        <p>Loading trades...</p>
+                    ) : tradesError ? (
+                        <div>
+                            <p style={{ color: "red" }}>
+                                Failed to load trades: {tradesError}
+                            </p>
+                            <button onClick={refetchTrades}>Retry</button>
+                        </div>
+                    ) : (
+                        <div>
+                            <button onClick={refetchTrades}>Refresh</button>
+                            <TradesPage
+                                trades={trades || []}
+                                setTrades={setTrades}
+                            />
+                        </div>
+                    )
                 )}
 
                 {currentPage === "Add Trade" && (
